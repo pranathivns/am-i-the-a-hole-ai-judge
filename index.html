@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1ea"><title>Am I the A-hole? — conversation check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#top"><span class="brand-mark">a.</span><span>AM I THE<br><b>A-HOLE?</b></span></a>
+      <div class="rail-rule"></div>
+      <div class="rail-label">YOUR TOOLKIT</div>
+      <a class="nav-item active" href="#upload"><span class="nav-icon">◉</span> New analysis <span class="nav-dot"></span></a>
+      <a class="nav-item" href="#how"><span class="nav-icon">↗</span> How it works</a>
+      <div class="rail-bottom"><span class="pulse"></span><span>Private by design</span><p>Your screenshots are processed locally and never saved.</p><div class="rail-version">BETA · 0.1.0</div></div>
+    </aside>
+    <main id="top">
+      <header class="topbar"><div class="breadcrumb">YOUR TOOLKIT <span>/</span> <b>NEW ANALYSIS</b></div><div class="top-right"><span class="secure"><i>⌑</i> PRIVATE SESSION</span><span class="avatar">?</span></div></header>
+      <section class="intro" id="upload"><div class="eyebrow"><span class="eyebrow-line"></span> THE FRIEND WHO TELLS IT STRAIGHT</div><h1>Let’s get into<br><em>the conversation.</em></h1><p class="intro-copy">Upload a screenshot. We’ll read the messages and give you a fair, thoughtful verdict.</p>
+        <div class="steps"><div class="step active-step"><span>01</span><div><b>Upload your screenshot</b><small>That’s all you need to do</small></div></div><div class="step-line"></div><div class="step"><span>02</span><div><b>Get your verdict</b><small>We’ll take it from here</small></div></div></div>
+      </section>
+      <section class="workspace">
+        <div class="left-column">
+          <div class="section-head"><div><div class="eyebrow small-eyebrow">01 — START HERE</div><h2>Bring the receipts.</h2></div><span class="optional">ONE SCREENSHOT</span></div>
+          <label class="upload-box" id="dropzone" for="fileInput"><input id="fileInput" type="file" accept="image/*" hidden><div class="upload-content"><div class="upload-icon"><span>↑</span></div><h3>Drop your screenshot here</h3><p>or <u>browse files</u> from your device</p><div class="file-meta"><span>PNG, JPG, WEBP</span><span>UP TO 15 MB</span></div></div><div class="upload-preview" id="previewWrap" hidden><img id="preview" alt="Screenshot preview"><div class="preview-info"><b id="fileName"></b><small id="fileSize"></small></div><button class="remove-file" id="removeFile" type="button" aria-label="Remove image">×</button></div></label>
+          <div class="privacy-note"><span>⌑</span><p><b>Your business stays yours.</b> Screenshots are processed in this session and aren’t stored or shared.</p></div>
+          <div class="actions"><button class="btn-primary" id="extractBtn" disabled><span>Get my verdict</span><span class="arrow">↗</span></button><span class="action-caption">Upload, then we handle the rest</span></div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <section class="transcript-section" id="transcriptSection" hidden><div class="section-head transcript-head"><div><div class="eyebrow small-eyebrow">02 — CHECK THE DETAILS</div><h2>Did we get it right?</h2></div><span class="pill" id="messageCount">0 MESSAGES</span></div><p class="section-desc">OCR can miss a word or two. Give the transcript a once-over and fix anything that looks off.</p><div class="messages" id="messages"></div><div class="speaker-legend"><span><i class="legend-you"></i> You</span><span><i class="legend-them"></i> Them</span><button id="addMessage" class="text-button">+ Add a message</button></div><div class="actions analyze-action"><button class="btn-primary" id="analyzeBtn"><span>Okay, give me the read</span><span class="arrow">↗</span></button><span class="action-caption">We’ll look at both sides</span></div></section>
+        </div>
+        <aside class="right-column"><div class="note-card"><div class="note-top"><span class="note-label">A QUICK NOTE</span><span class="spark">✳</span></div><h3>There’s always<br>more to the story.</h3><p>AI can help you think through a tough moment, but it only sees what’s on screen. Context, tone, and history matter. You know the people; we don’t.</p><div class="note-sign">A little perspective goes a long way <span>↗</span></div></div><div class="signals-card"><div class="signals-title"><span>WHAT WE LOOK FOR</span><span>✳</span></div><div class="signal"><span class="signal-icon peach">!</span><div><b>Harsh words</b><small>Insults & personal attacks</small></div></div><div class="signal"><span class="signal-icon lilac">↯</span><div><b>Unfair pressure</b><small>Guilt trips & manipulation</small></div></div><div class="signal"><span class="signal-icon mint">◌</span><div><b>Shutdowns</b><small>Dismissive or aggressive tone</small></div></div><div class="signals-foot">PATTERNS, NOT PEOPLE</div></div></aside>
+      </section>
+      <section class="results" id="results" hidden><div class="result-heading"><div><div class="eyebrow small-eyebrow">03 — THE READ</div><h2>A little perspective.</h2></div><button class="text-button" id="startOver">↺ Start over</button></div><div class="result-grid"><div class="verdict-card"><div class="verdict-label">THE VERDICT <span>AI-ASSISTED</span></div><div class="verdict-word" id="verdictWord">NAH</div><div class="verdict-full" id="verdictFull"></div><div class="verdict-body" id="explanation"></div><div class="verdict-foot"><span>✳</span> A conversation starter, not a final ruling.</div></div><div class="analysis-card"><div class="analysis-head"><div><div class="eyebrow small-eyebrow">THE BREAKDOWN</div><h3>What stood out.</h3></div><span class="flag-count" id="flagCount">0 FLAGS</span></div><div class="flags" id="flags"></div><div class="perspectives" id="perspectives"></div></div></div><div class="disclaimer" id="disclaimer"></div></section>
+      <section class="how" id="how"><span>MADE FOR THE MESSY MIDDLE.</span><span>GOOD FAITH IN, GOOD PERSPECTIVE OUT <b>✳</b></span></section>
+      <footer><span>AM I THE A-HOLE? <b>·</b> BETA</span><span>BE KIND TO EACH OTHER. INCLUDING YOURSELF.</span></footer>
+    </main>
+  </div><script src="/static/app.js"></script>
+</body></html>

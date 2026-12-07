@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+# OCR engine used by the one-click local app:
+paddleocr>=2.8,<3
+paddlepaddle>=2.6,<3
+# Newer chardet releases include native DLLs that some Windows PCs block.
+chardet<6
+# Optional integrations can be added later: openai, transformers, torch.

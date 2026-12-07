@@ -1,0 +1,11 @@
+entrypoint = "app.py"
+run = "uvicorn app:app --host 0.0.0.0 --port 3000"
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["sh", "-c", "pip install -r requirements.txt"]
+run = ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port 3000"]
